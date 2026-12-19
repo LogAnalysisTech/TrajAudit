@@ -129,3 +129,11 @@ Results are written to `output/who_and_when/agent_locate/<model>/<subset>/<setti
 - `eval.json`: predictions next to the annotations
 
 Agent-level and step-level accuracy (Tol@0 to Tol@3) are printed for each subset and for both subsets combined, and appended to `output/who_and_when/overall_accuracy_log.txt`. Matching is strict: the predicted step must equal the annotated step (Tol@k allows a difference of up to k steps), and the predicted agent must equal the annotated agent.
+
+# Diagnostics & HTML Trace Viewer
+Audit Semantic Saliency Folding (SSF) over-folding, extract 5-fold calibrated trace uncertainty (`AUROC`, `ECE`, `AURC`), and generate a self-contained `audit_report.html` trace inspector without additional LLM calls:
+```bash
+python -m TrajAudit.diagnostics --run-dir output/agent_locate/<model>/<setting>/runtime_1 --dataset ./RootSE --out ./diag_out
+python -m TrajAudit.diagnostics --audit-ssf-only --dataset ./RootSE --out ./diag_out
+python -m TrajAudit.diagnostics --demo --out ./diag_out
+```
